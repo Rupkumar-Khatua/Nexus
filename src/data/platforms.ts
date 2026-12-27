@@ -1,143 +1,186 @@
-
-import { 
-  MessageCircle, MessageSquare, Phone,
-  Mail, MessageSquareDashed, 
-  Video, Video as VideoIcon,
-  Instagram, Facebook, Linkedin,
-  Github, Twitter, Slack,
-  Signal
-} from "lucide-react";
 import { Platform } from "@/types";
 
-export const platforms: Omit<Platform, "url">[] = [
+export const PLATFORM_CATALOG: Platform[] = [
   {
-    id: "whatsapp",
-    name: "WhatsApp",
-    icon: Phone,
-    color: "messaging-green",
-    description: "Connect to WhatsApp Web",
-    type: "chat",
-    directUrl: true
+    id: "matrix",
+    name: "Matrix Homeserver",
+    protocol: "matrix",
+    url: "https://matrix.org",
+    description: "Native federated chat & video via Matrix Client-Server API (Element, Cinny, Nexus).",
+    type: "mixed",
+    strategy: "matrix-api",
+    bridgeSpec: "Open Standard (matrix.org)",
   },
   {
-    id: "signal",
-    name: "Signal",
-    icon: Signal,
-    color: "messaging-blue",
-    description: "Access Signal Web",
+    id: "webrtc-room",
+    name: "Nexus WebRTC Call",
+    protocol: "webrtc",
+    url: "webrtc://nexus-studio",
+    description: "Zero-server P2P encrypted audio, video, screen share & DataChannel chat.",
+    type: "video",
+    strategy: "native-p2p",
+    bridgeSpec: "DTLS-SRTP + STUN",
+  },
+  {
+    id: "jitsi",
+    name: "Jitsi Meet",
+    protocol: "webrtc",
+    url: "https://meet.jit.si/NexusOpenInteropRoom",
+    description: "Open-source federated video conferencing that embeds cleanly without logins.",
+    type: "video",
+    strategy: "jitsi-embed",
+    bridgeSpec: "WebRTC SFU (Jitsi)",
+  },
+  {
+    id: "sip",
+    name: "SIP / VoIP Trunk",
+    protocol: "sip",
+    url: "sip:nexus@sip.linphone.org",
+    description: "Carrier-independent voice & video signaling compatible with any SIP provider.",
+    type: "mixed",
+    strategy: "external-launch",
+    bridgeSpec: "RFC 3261 / SRTP",
+  },
+  {
+    id: "xmpp",
+    name: "XMPP / Jabber",
+    protocol: "xmpp",
+    url: "https://conversations.im/",
+    description: "Decentralized federation using DNS SRV + OMEMO end-to-end encryption.",
     type: "chat",
-    directUrl: true
+    strategy: "external-launch",
+    bridgeSpec: "RFC 6120 / OMEMO",
+  },
+  {
+    id: "email",
+    name: "Email / Delta Chat",
+    protocol: "email",
+    url: "https://delta.chat/",
+    description: "Instant chat over standard SMTP/IMAP mail servers with Autocrypt encryption.",
+    type: "chat",
+    strategy: "external-launch",
+    bridgeSpec: "SMTP / IMAP / OpenPGP",
+  },
+  {
+    id: "whatsapp",
+    name: "WhatsApp Bridge",
+    protocol: "whatsapp",
+    url: "https://web.whatsapp.com/",
+    description: "Connect WhatsApp via mautrix-whatsapp Matrix bridge, or launch web securely.",
+    type: "chat",
+    strategy: "matrix-bridge",
+    bridgeSpec: "mautrix-whatsapp",
   },
   {
     id: "telegram",
-    name: "Telegram",
-    icon: Mail,
-    color: "messaging-blue",
-    description: "Access Telegram Web",
+    name: "Telegram Bridge",
+    protocol: "telegram",
+    url: "https://web.telegram.org/",
+    description: "Bridge Telegram DMs & groups via mautrix-telegram (MTProto ↔ Matrix).",
     type: "chat",
-    directUrl: true
+    strategy: "matrix-bridge",
+    bridgeSpec: "mautrix-telegram",
+  },
+  {
+    id: "signal",
+    name: "Signal Bridge",
+    protocol: "signal",
+    url: "https://signal.org/",
+    description: "Local self-hosted Signal bridge via mautrix-signal with Signal E2EE.",
+    type: "chat",
+    strategy: "matrix-bridge",
+    bridgeSpec: "mautrix-signal",
   },
   {
     id: "discord",
-    name: "Discord",
-    icon: MessageSquareDashed,
-    color: "messaging-purple",
-    description: "Connect to Discord Web",
-    type: "chat",
-    directUrl: true
+    name: "Discord Bridge",
+    protocol: "discord",
+    url: "https://discord.com/app",
+    description: "Sync Discord channels & DMs via mautrix-discord gateway.",
+    type: "mixed",
+    strategy: "matrix-bridge",
+    bridgeSpec: "mautrix-discord",
   },
   {
     id: "slack",
-    name: "Slack",
-    icon: Slack,
-    color: "messaging-purple",
-    description: "Connect to Slack Web",
-    type: "chat",
-    directUrl: true
-  },
-  {
-    id: "facebook",
-    name: "Facebook Messenger",
-    icon: Facebook,
-    color: "messaging-blue",
-    description: "Connect to Facebook Messenger",
-    type: "chat",
-    directUrl: true
-  },
-  {
-    id: "instagram",
-    name: "Instagram DM",
-    icon: Instagram,
-    color: "messaging-purple",
-    description: "Access Instagram Direct Messages",
-    type: "chat",
-    directUrl: true
-  },
-  {
-    id: "twitter",
-    name: "Twitter DM",
-    icon: Twitter,
-    color: "messaging-blue",
-    description: "Access Twitter Direct Messages",
-    type: "chat",
-    directUrl: true
-  },
-  {
-    id: "linkedin",
-    name: "LinkedIn Messages",
-    icon: Linkedin,
-    color: "messaging-blue",
-    description: "Access LinkedIn Messages",
-    type: "chat",
-    directUrl: true
-  },
-  {
-    id: "github",
-    name: "GitHub Discussions",
-    icon: Github,
-    color: "messaging-purple",
-    description: "Access GitHub Discussions",
-    type: "chat",
-    directUrl: true
+    name: "Slack Bridge",
+    protocol: "slack",
+    url: "https://app.slack.com/client",
+    description: "Mirror Slack workspace threads via mautrix-slack Events API.",
+    type: "mixed",
+    strategy: "matrix-bridge",
+    bridgeSpec: "mautrix-slack",
   },
   {
     id: "zoom",
-    name: "Zoom",
-    icon: VideoIcon,
-    color: "messaging-blue",
-    description: "Join or host Zoom meetings",
+    name: "Zoom Meeting",
+    protocol: "custom",
+    url: "https://zoom.us/join",
+    description: "Quick-launch Zoom meeting rooms directly by ID or invite link.",
     type: "video",
-    directUrl: false
+    strategy: "external-launch",
+    bridgeSpec: "External Launcher",
   },
   {
     id: "google-meet",
     name: "Google Meet",
-    icon: Video,
-    color: "messaging-red",
-    description: "Join Google Meet calls",
+    protocol: "custom",
+    url: "https://meet.google.com/",
+    description: "Launch Google Meet calls with formatted meeting codes.",
     type: "video",
-    directUrl: false
+    strategy: "external-launch",
+    bridgeSpec: "External Launcher",
   },
   {
     id: "custom",
-    name: "Custom Platform",
-    icon: MessageSquare,
-    color: "messaging-yellow",
-    description: "Add any other messaging platform",
+    name: "Custom Endpoint",
+    protocol: "custom",
+    url: "",
+    description: "Add any self-hosted Matrix server, Jitsi room, or messaging web app.",
     type: "mixed",
-    directUrl: false
+    strategy: "external-launch",
+    bridgeSpec: "Custom URL",
   },
 ];
 
-export const platformUrls: Record<string, string> = {
-  "whatsapp": "https://web.whatsapp.com/",
-  "signal": "https://signal.org/download/",
-  "telegram": "https://web.telegram.org/",
-  "discord": "https://discord.com/app",
-  "slack": "https://slack.com/signin",
-  "facebook": "https://www.messenger.com/",
-  "instagram": "https://www.instagram.com/direct/inbox/",
-  "twitter": "https://twitter.com/messages",
-  "linkedin": "https://www.linkedin.com/messaging/",
-  "github": "https://github.com/notifications",
+export const DEFAULT_CONNECTED_PLATFORMS: Platform[] = [
+  { ...PLATFORM_CATALOG[0], connected: true }, // Matrix
+  { ...PLATFORM_CATALOG[1], connected: true }, // WebRTC P2P
+  { ...PLATFORM_CATALOG[2], connected: true }, // Jitsi Meet
+  { ...PLATFORM_CATALOG[6], connected: true }, // WhatsApp Bridge
+  { ...PLATFORM_CATALOG[7], connected: true }, // Telegram Bridge
+  { ...PLATFORM_CATALOG[5], connected: true }, // Email / Delta Chat
+];
+
+export const BRIDGE_SETUP_GUIDES: Record<string, { title: string; summary: string; command: string; docsUrl: string }> = {
+  whatsapp: {
+    title: "How WhatsApp Interoperates via mautrix-whatsapp",
+    summary: "WhatsApp doesn't expose public federation yet. A self-hosted Matrix bridge logs in as a linked device (like WhatsApp Web) and mirrors conversations into your federated Matrix homeserver so Nexus, Element, or any open client can reply seamlessly.",
+    command: "docker run -v /data:/data dock.mau.dev/mautrix/whatsapp:latest",
+    docsUrl: "https://docs.mau.fi/bridges/go/whatsapp/setup.html",
+  },
+  telegram: {
+    title: "How Telegram Interoperates via mautrix-telegram",
+    summary: "Uses Telegram's official MTProto client API to bridge DMs, groups, and channels into encrypted Matrix rooms—letting you message Telegram contacts alongside email and Matrix contacts.",
+    command: "docker run -v /data:/data dock.mau.dev/mautrix/telegram:latest",
+    docsUrl: "https://docs.mau.fi/bridges/python/telegram/index.html",
+  },
+  signal: {
+    title: "How Signal Interoperates via mautrix-signal",
+    summary: "Connects as a secondary linked Signal device on your own hardware, keeping end-to-end encryption intact while syncing threads into your unified inbox.",
+    command: "docker run -v /data:/data dock.mau.dev/mautrix/signal:latest",
+    docsUrl: "https://docs.mau.fi/bridges/go/signal/setup.html",
+  },
+  discord: {
+    title: "How Discord Interoperates via mautrix-discord",
+    summary: "Links guilds and DMs via Discord Gateway WebSockets and translates messages, embeds, and reactions into open Matrix events.",
+    command: "docker run -v /data:/data dock.mau.dev/mautrix/discord:latest",
+    docsUrl: "https://docs.mau.fi/bridges/go/discord/setup.html",
+  },
+  slack: {
+    title: "How Slack Interoperates via mautrix-slack",
+    summary: "Uses Slack Socket Mode / Events API to mirror workspace channels into Matrix rooms with thread support.",
+    command: "docker run -v /data:/data dock.mau.dev/mautrix/slack:latest",
+    docsUrl: "https://docs.mau.fi/bridges/go/slack/setup.html",
+  },
 };

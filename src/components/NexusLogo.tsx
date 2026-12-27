@@ -1,74 +1,76 @@
-
 import React from "react";
+import { cn } from "@/lib/utils";
 
 interface NexusLogoProps {
   size?: number;
   className?: string;
   onClick?: () => void;
-  navigateToHome?: boolean;
+  ariaLabel?: string;
 }
 
-const NexusLogo: React.FC<NexusLogoProps> = ({ 
-  size = 40, 
+/**
+ * Geometric Nexus interoperable mesh mark:
+ * Three outer protocol nodes (Matrix, SIP/WebRTC, Email/Bridge) converging
+ * at a single isolated terracotta hub node — representing open routing without silos.
+ */
+const NexusLogo: React.FC<NexusLogoProps> = ({
+  size = 36,
   className = "",
   onClick,
-  navigateToHome = false
+  ariaLabel = "Nexus home",
 }) => {
-  return (
-    <div 
-      className={`relative ${className} ${onClick || navigateToHome ? "cursor-pointer" : ""}`} 
-      style={{ width: size, height: size }}
-      onClick={onClick}
-      role="button"
-      aria-label="Nexus Logo"
+  const interactive = Boolean(onClick);
+  const svg = (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 40 40"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden={interactive ? true : undefined}
     >
-      <svg 
-        width={size} 
-        height={size} 
-        viewBox="0 0 48 48" 
-        fill="none" 
-        xmlns="http://www.w3.org/2000/svg"
+      <rect width="40" height="40" rx="10" fill="#0F5C6E" />
+      <path
+        d="M12 13L20 20M28 13L20 20M20 30L20 20M12 13L28 13M12 13L20 30M28 13L20 30"
+        stroke="#EAF1F4"
+        strokeOpacity="0.45"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="12" cy="13" r="3.4" fill="#EAF1F4" />
+      <circle cx="28" cy="13" r="3.4" fill="#EAF1F4" />
+      <circle cx="20" cy="30" r="3.4" fill="#EAF1F4" />
+      <circle cx="20" cy="20" r="4.2" fill="#F08A5D" stroke="#0F5C6E" strokeWidth="1.8" />
+    </svg>
+  );
+
+  if (interactive) {
+    return (
+      <button
+        type="button"
+        onClick={onClick}
+        aria-label={ariaLabel}
+        className={cn(
+          "inline-flex items-center justify-center rounded-[10px] shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+          className
+        )}
+        style={{ width: size, height: size }}
       >
-        <circle cx="24" cy="24" r="22" fill="url(#paint0_linear)" />
-        <path 
-          d="M15 18C15 16.3431 16.3431 15 18 15H30C31.6569 15 33 16.3431 33 18V30C33 31.6569 31.6569 33 30 33H18C16.3431 33 15 31.6569 15 30V18Z" 
-          fill="white" 
-          fillOpacity="0.2"
-        />
-        <path 
-          d="M19 23L24 28L29 23" 
-          stroke="white" 
-          strokeWidth="2" 
-          strokeLinecap="round" 
-          strokeLinejoin="round"
-        />
-        <path 
-          d="M24 28V18" 
-          stroke="white" 
-          strokeWidth="2" 
-          strokeLinecap="round"
-        />
-        <circle 
-          cx="24" 
-          cy="33" 
-          r="1.5" 
-          fill="white"
-        />
-        <defs>
-          <linearGradient 
-            id="paint0_linear" 
-            x1="0" 
-            y1="0" 
-            x2="48" 
-            y2="48" 
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop stopColor="#6366F1" />
-            <stop offset="1" stopColor="#A855F7" />
-          </linearGradient>
-        </defs>
-      </svg>
-    </div>
+        {svg}
+      </button>
+    );
+  }
+
+  return (
+    <span
+      className={cn("inline-flex items-center justify-center shrink-0", className)}
+      style={{ width: size, height: size }}
+      role="img"
+      aria-label={ariaLabel}
+    >
+      {svg}
+    </span>
   );
 };
 

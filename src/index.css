@@ -1,208 +1,221 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * ChromaMind Design System for Nexus (Interoperable Chat & Video)
+ * Strategy: Analogous cool slate-teal base + single isolated Signal Terracotta CTA accent.
+ * Light mode default for sustained reading legibility (WCAG 2.2 AA/AAA verified via palette_check.py).
+ * Includes .dark theme and .calm reduced-saturation sensory-friendly mode.
+ */
+
 @layer base {
   :root {
-    --background: 260 30% 98%;
-    --foreground: 222.2 84% 4.9%;
+    /* Surfaces — Cool Mist / Paper White / Frost Slate */
+    --background: 200 20% 97%;       /* #F6F8F9 */
+    --foreground: 199 33% 11%;       /* #132026 — 15.62:1 on bg */
+    --surface: 0 0% 100%;            /* #FFFFFF */
+    --surface-raised: 197 24% 94%;   /* #EDF2F4 */
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 199 33% 11%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 199 33% 11%;
 
-    --primary: 259 94% 51%;
-    --primary-foreground: 210 40% 98%;
+    /* Brand — Protocol Teal (#0F5C6E) */
+    --primary: 191 76% 25%;          /* #0F5C6E — 7.56:1 with white */
+    --primary-hover: 191 77% 19%;    /* #0B4755 */
+    --primary-subtle: 190 43% 92%;   /* #E1F0F3 */
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    /* Isolated CTA Accent — Signal Terracotta (#C2410C) */
+    --cta: 17 88% 40%;               /* #C2410C — 5.18:1 with white */
+    --cta-hover: 15 79% 34%;         /* #9A3412 — 7.31:1 with white */
+    --cta-foreground: 0 0% 100%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    /* Soft neutral accent for hover/selection states in shadcn components */
+    --accent: 190 36% 92%;           /* #E3EFF2 */
+    --accent-hover: 190 32% 87%;
+    --accent-subtle: 190 43% 94%;
+    --accent-foreground: 199 33% 11%;
 
-    --accent: 262 83% 58%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --secondary: 197 24% 94%;        /* #EDF2F4 */
+    --secondary-foreground: 199 33% 11%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --muted: 197 22% 93%;            /* #E9EFF2 */
+    --muted-foreground: 199 17% 34%; /* #475B64 — 6.69:1 on bg, 7.12:1 on surface */
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 221.2 83.2% 53.3%;
+    /* Semantic Status (ALWAYS paired with icon + text label for CVD safety) */
+    --success: 143 64% 24%;          /* #166534 */
+    --success-subtle: 141 84% 93%;   /* #DCFCE7 — 6.49:1 */
+    --warning: 23 82% 31%;           /* #92400E */
+    --warning-subtle: 48 96% 89%;    /* #FEF3C7 — 6.37:1 */
+    --danger: 0 70% 35%;             /* #991B1B */
+    --danger-subtle: 0 93% 94%;      /* #FEE2E2 — 6.80:1 */
+    --info: 226 71% 40%;             /* #1E40AF */
+    --info-subtle: 214 95% 93%;      /* #DBEAFE — 7.15:1 */
 
-    --radius: 0.75rem;
+    --destructive: 0 70% 35%;        /* #991B1B */
+    --destructive-foreground: 0 0% 100%;
 
-    --sidebar-background: 260 50% 15%;
-    --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 262 83% 58%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 259 40% 25%;
-    --sidebar-accent-foreground: 210 40% 98%;
-    --sidebar-border: 258 30% 30%;
-    --sidebar-ring: 262 83% 58%;
+    /* Borders & focus */
+    --border: 199 12% 48%;           /* #6B7F88 — 4.19:1 UI contrast on white */
+    --border-subtle: 199 19% 84%;    /* #CFD9DE — calm layout dividers */
+    --input: 199 14% 58%;            /* accessible input border */
+    --ring: 191 76% 25%;             /* #0F5C6E — 7.56:1 focus ring */
+
+    --radius: 0.625rem;
+
+    /* Deep Slate-Teal Navigation Rail */
+    --sidebar-background: 198 40% 11%; /* #112128 */
+    --sidebar-foreground: 198 31% 94%; /* #EAF1F4 — 14.45:1 */
+    --sidebar-muted: 199 20% 70%;      /* #A3B8C2 — 8.01:1 */
+    --sidebar-primary: 191 51% 56%;    /* #56B4C8 */
+    --sidebar-primary-foreground: 195 48% 8%;
+    --sidebar-accent: 199 30% 18%;
+    --sidebar-accent-foreground: 198 31% 96%;
+    --sidebar-border: 199 26% 22%;
+    --sidebar-ring: 191 51% 56%;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
+    --background: 202 27% 8%;        /* #0F161A */
+    --foreground: 198 31% 94%;       /* #EAF1F4 — 15.99:1 */
+    --surface: 202 27% 12%;          /* #162026 */
+    --surface-raised: 201 25% 16%;   /* #1E2B32 */
 
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
+    --card: 202 27% 12%;
+    --card-foreground: 198 31% 94%;
 
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 201 25% 16%;
+    --popover-foreground: 198 31% 94%;
 
-    --primary: 262 83% 58%;
-    --primary-foreground: 222.2 47.4% 11.2%;
+    --primary: 191 51% 56%;          /* #56B4C8 — 7.41:1 with on-primary */
+    --primary-hover: 191 54% 65%;    /* #74C4D5 */
+    --primary-subtle: 193 46% 16%;   /* #16333B */
+    --primary-foreground: 195 48% 8%;/* #0B1A1F */
 
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
+    --cta: 18 83% 65%;               /* #F08A5D — 7.73:1 with on-cta */
+    --cta-hover: 19 84% 72%;         /* #F4A27D */
+    --cta-foreground: 18 62% 6%;     /* #1A0C06 */
 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 201 25% 18%;
+    --accent-hover: 201 25% 22%;
+    --accent-subtle: 193 40% 15%;
+    --accent-foreground: 198 31% 94%;
 
-    --accent: 262 83% 58%;
-    --accent-foreground: 0 0% 100%;
+    --secondary: 201 25% 16%;
+    --secondary-foreground: 198 31% 94%;
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    --muted: 201 22% 16%;
+    --muted-foreground: 199 20% 70%; /* #A3B8C2 — 8.03:1 on surface */
 
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 262 83% 58%;
-    
-    --sidebar-background: 260 50% 15%;
-    --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 262 83% 58%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 259 40% 25%;
-    --sidebar-accent-foreground: 210 40% 98%;
-    --sidebar-border: 258 30% 30%;
-    --sidebar-ring: 262 83% 58%;
+    --success: 144 60% 60%;          /* #5CD68D */
+    --success-subtle: 147 42% 13%;   /* #132E1F — 7.97:1 */
+    --warning: 37 87% 69%;           /* #F5C16C */
+    --warning-subtle: 37 50% 13%;    /* #332611 — 8.92:1 */
+    --danger: 1 81% 73%;             /* #F28482 */
+    --danger-subtle: 0 37% 16%;      /* #381A1A — 6.31:1 */
+    --info: 217 89% 76%;             /* #8AB4F8 */
+    --info-subtle: 217 50% 17%;      /* #162742 — 7.10:1 */
+
+    --destructive: 1 70% 42%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 201 17% 44%;           /* #5D7582 — 3.41:1 on surface */
+    --border-subtle: 201 22% 22%;    /* subtle structural divider */
+    --input: 201 17% 44%;
+    --ring: 191 51% 56%;
+
+    --sidebar-background: 202 32% 6%;
+    --sidebar-foreground: 198 31% 94%;
+    --sidebar-muted: 199 20% 68%;
+    --sidebar-primary: 191 51% 56%;
+    --sidebar-primary-foreground: 195 48% 8%;
+    --sidebar-accent: 201 25% 14%;
+    --sidebar-accent-foreground: 198 31% 96%;
+    --sidebar-border: 201 25% 16%;
+    --sidebar-ring: 191 51% 56%;
+  }
+
+  /* ChromaMind sensory-friendly Calm Mode: reduced saturation + minimal motion */
+  .calm {
+    filter: saturate(0.62);
+  }
+  .calm *,
+  .calm *::before,
+  .calm *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }
 
 @layer base {
   * {
-    @apply border-border;
+    @apply border-border-subtle;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  /* Crisp subtle scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border-subtle));
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--border));
   }
 }
 
 @layer components {
-  .platform-frame {
-    width: 100%;
-    height: 100%;
-    border: none;
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: white;
-  }
-  
-  .platform-frame-container {
-    position: relative;
-    flex: 1;
-    overflow: hidden;
-    min-height: 0;
-  }
-  
-  .platform-card {
-    @apply relative flex flex-col items-center justify-center rounded-xl p-6 shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer overflow-hidden border border-border;
-    background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
-  }
-  
-  .platform-card:hover .platform-icon {
-    @apply scale-110;
-  }
-  
-  .platform-icon {
-    @apply text-4xl mb-2 transition-transform duration-200;
+  .nexus-card {
+    @apply bg-surface border border-border-subtle rounded-lg transition-colors;
   }
 
-  .feature-card {
-    @apply bg-gradient-to-br from-purple-500/10 to-indigo-500/5 backdrop-blur-sm border border-purple-500/20 rounded-lg p-4 shadow-md hover:shadow-lg transition-all duration-200;
+  .nexus-card-interactive {
+    @apply bg-surface border border-border-subtle rounded-lg transition-all duration-150 hover:border-primary/60 hover:bg-surface-raised/40 cursor-pointer;
   }
 
-  .vibrant-gradient {
-    background: linear-gradient(135deg, rgba(139,92,246,0.1) 0%, rgba(217,70,239,0.1) 100%);
+  .nexus-panel {
+    @apply bg-surface border-r border-border-subtle;
   }
 
-  .glass-morphism {
-    @apply backdrop-blur-md bg-white/10 border border-white/20 shadow-lg;
-  }
-  
-  /* Neopop-inspired styles */
-  .neopop-card {
-    @apply bg-white border-2 border-black rounded-lg shadow-neopop transition-all duration-200;
-  }
-  
-  .neopop-card:hover {
-    @apply transform -translate-y-1 shadow-neopop-lg;
-  }
-  
-  .neopop-button {
-    @apply bg-white border-2 border-black rounded-md px-4 py-2 shadow-neopop-sm transition-all duration-200;
-  }
-  
-  .neopop-button:hover {
-    @apply transform -translate-y-1 shadow-neopop;
-  }
-  
-  .neopop-gradient {
-    background: linear-gradient(135deg, #A66FF0 0%, #FC5A8D 100%);
-  }
-  
-  .neopop-gradient-soft {
-    background: linear-gradient(135deg, rgba(166,111,240,0.2) 0%, rgba(252,90,141,0.2) 100%);
+  .nexus-input-border {
+    @apply border-input focus-visible:border-primary;
   }
 
-  .sidebar-content {
-    @apply flex-1 overflow-y-auto;
+  .font-handle {
+    @apply font-mono text-[13px] tracking-tight;
   }
+}
 
-  .platform-collapsible {
-    @apply overflow-hidden transition-all duration-300;
-  }
-  
-  .platform-collapsible[data-state='open'] {
-    @apply animate-accordion-down;
-  }
-  
-  .platform-collapsible[data-state='closed'] {
-    @apply animate-accordion-up;
-  }
-  
-  /* Enhanced error states */
-  .connection-error-card {
-    @apply bg-gradient-to-br from-red-50/80 to-orange-50/80 dark:from-red-950/30 dark:to-orange-950/30 
-      backdrop-blur-sm border border-red-200 dark:border-red-800/50 rounded-lg p-6 shadow-lg;
-  }
-  
-  .connection-hint {
-    @apply bg-blue-50/80 dark:bg-blue-950/30 p-4 rounded-lg text-sm text-blue-800 dark:text-blue-300;
-  }
-
-  /* Mobile optimizations */
-  @media (max-width: 768px) {
-    .platform-frame-container {
-      min-height: calc(100vh - 60px);
-    }
-    
-    .feature-card {
-      @apply p-3;
-    }
-    
-    .platform-card {
-      @apply p-4;
-    }
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
